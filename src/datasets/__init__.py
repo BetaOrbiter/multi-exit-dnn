@@ -1,0 +1,30 @@
+from .cifar10 import load_cifar10_train, load_cifar10_test
+
+def load_train_valid_set(dataset_name, train_transform, valid_transform, batch_size):
+    if dataset_name == 'CIFAR10':
+        train_loader, valid_loader = load_cifar10_train(
+            train_transform, 
+            valid_transform,
+            batch_size = batch_size,
+            valid_size = 0.2,
+            random_seed = 42, 
+            shuffle = False,
+            num_workers = 4,
+            pin_memory = True
+        )
+        return train_loader, valid_loader
+
+def load_test_set(dataset_name, transform, batch_size):
+    if dataset_name == 'CIFAR10':
+        test_loader = load_cifar10_test(
+            transform,
+            batch_size=batch_size,
+            num_wokers = 4,
+            pin_memory = False
+        )
+
+def get_classnum(dataset_name):
+    if dataset_name == 'CIFAR10':
+        return 10
+    else:
+        raise ValueError("Unknown dataset {}".format(dataset_name))
