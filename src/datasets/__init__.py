@@ -12,16 +12,21 @@ def load_train_valid_set(dataset_name, train_transform, valid_transform, batch_s
             num_workers = 4,
             pin_memory = True
         )
-        return train_loader, valid_loader
+    else:
+        raise ValueError("Unknown dataset {}".format(dataset_name))
+    return train_loader, valid_loader
 
 def load_test_set(dataset_name, transform, batch_size):
     if dataset_name == 'CIFAR10':
         test_loader = load_cifar10_test(
             transform,
             batch_size=batch_size,
-            num_wokers = 4,
+            num_workers = 4,
             pin_memory = False
         )
+    else:
+        raise ValueError("Unknown dataset {}".format(dataset_name))
+    return test_loader
 
 def get_classnum(dataset_name):
     if dataset_name == 'CIFAR10':
