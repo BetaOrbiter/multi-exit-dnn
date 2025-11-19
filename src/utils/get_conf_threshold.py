@@ -29,8 +29,12 @@ def get_conf_threshold(conf_acc, acc_threshold=0.8, enable_tqdm = False, early_e
         
         above_threshold = confs > preset_confs_sorted[:, np.newaxis]
         
-        count = np.sum(above_threshold[:, sample_mask], axis=1) 
-        correct_count = np.sum(above_threshold[:, sample_mask] * corrects[sample_mask], axis=1)
+        if early_exit_filter:
+            count = np.sum(above_threshold[:, sample_mask], axis=1) 
+            correct_count = np.sum(above_threshold[:, sample_mask] * corrects[sample_mask], axis=1)
+        else:
+            count = np.sum(above_threshold, axis=1) 
+            correct_count = np.sum(above_threshold * corrects, axis=1)
         
         with np.errstate(invalid='ignore'): 
             accuracy = correct_count / count

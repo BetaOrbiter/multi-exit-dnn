@@ -96,7 +96,8 @@ def eval(model, dataloader, device, epoch, enable_tqdm=False):
 
 
 if __name__ == '__main__':
-    model_name = 'vit_b16_244'
+    model_name = 'Resnet34'
+    # model_name = 'vit_b16_244'
     # model_name = 'SqueezeNet1_0'
     dataset_name = 'CIFAR10'
     device = 'cuda'

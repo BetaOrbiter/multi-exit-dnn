@@ -96,13 +96,14 @@ if __name__ == '__main__':
     
     # Load weight
     exits_weight_path = os.path.join(args.weight_dir, 'best_exits.pth')
-    threshold_path = os.path.join(args.weight_dir, 'threshold.jsonl')
     
     exits_weight = torch.load(exits_weight_path)
     model.exit_heads.load_state_dict(exits_weight)
     
-    with open(threshold_path, 'r') as f:
-        threshold = json.load(f)
+    if not args.regenerate_thre:
+        threshold_path = os.path.join(args.weight_dir, 'threshold.jsonl')
+        with open(threshold_path, 'r') as f:
+            threshold = json.load(f)
         
     # Load dataloader
     train_loader, valid_loader = load_train_valid_set(
