@@ -14,13 +14,18 @@ def get_arguments():
     parser = argparse.ArgumentParser()
     
     # Models
-    parser.add_argument('--model', default='vit_b16_244', type=str,
-                        choices=['SqueezeNet1_0', 'vit_b16_244'])
-    parser.add_argument('--weight_dir', default='weights\\CIFAR10\\vit_b16_244', type=str)
+    parser.add_argument('--model', default='Resnet34', type=str,
+                        choices=['SqueezeNet1_0', 'vit_b16_244', 'Resnet34'])
+    parser.add_argument('--weight_dir', default='weights\\CIFAR10\\Resnet34', type=str)
     
     # Datasets
     parser.add_argument('--dataset', default='CIFAR10', 
                         choices=['CIFAR10'])
+    
+    # Multi exits network parameters 
+    parser.add_argument('--acc_thre', default=0.7, type=float
+                        , help='The accuracy threshold when calculating the confidence threshold')
+    parser.add_argument('--early_exit_filter', action='store_true')
     
     # Inference Parameters
     parser.add_argument('--batch_size', default=64, type=int)
@@ -128,7 +133,7 @@ if __name__ == '__main__':
             device = args.device,
             enable_tqdm = not args.mute_tqdm
         )
-        threshold = get_conf_threshold(conf_acc, acc_threshold=0.8, enable_tqdm=not args.mute_tqdm, early_exit_filter=True)
+        threshold = get_conf_threshold(conf_acc, acc_threshold=args.acc_thre, enable_tqdm=not args.mute_tqdm, early_exit_filter=args.early_exit_filter)
     
     epoch_acc, conf_acc, early_exit_acc, early_exit_rate, early_exit_acc_total = test(
         model = model,
@@ -141,7 +146,7 @@ if __name__ == '__main__':
     print(early_exit_rate)
     print(early_exit_acc)
     
-    threshold = get_conf_threshold(conf_acc, acc_threshold=0.8, enable_tqdm=not args.mute_tqdm, early_exit_filter=True)
+    threshold = get_conf_threshold(conf_acc, acc_threshold=args.acc_thre, enable_tqdm=not args.mute_tqdm, early_exit_filter=args.early_exit_filter)
     
     epoch_acc, conf_acc, early_exit_acc, early_exit_rate, early_exit_acc_total = test(
         model = model,
