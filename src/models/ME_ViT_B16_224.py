@@ -8,13 +8,13 @@ class ME_ViT_B16_224(nn.Module):
     def __init__(self, vit_model : VisionTransformer, num_classes = 10):
         super(ME_ViT_B16_224, self).__init__()
         self.vit = vit_model
-        self.exit_heads = []
         self.exits_num = 24
         self.embed_dim = self.vit.embed_dim
-        for i in range(self.exits_num):
-            self.exit_heads += [nn.Linear(self.embed_dim, num_classes)]
-        self.exit_heads = nn.Sequential(*self.exit_heads)
-        # self.vit.head = nn.Linear(self.embed_dim, num_classes)
+        
+        # 使用 nn.ModuleList 而非 nn.Sequential
+        self.exit_heads = nn.ModuleList([
+            nn.Linear(self.embed_dim, num_classes) for _ in range(self.exits_num)
+        ])
     
     def exit(self, x, exit_idx):
         x = self.vit.norm(x)
