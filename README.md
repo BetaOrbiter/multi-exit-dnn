@@ -18,12 +18,17 @@
 ## TO 小诚诚
 
 ### 怎么使用
-要训练网络，需要在train.py中改下参数，比如model_name啥的，之后会整成参数，但现在有点懒
 
-测试的话已经是参数形式了
-```python3
-
-python test.py --model vit_b16_244 --weight_dir 'weights/CIFAR10/vit_b16_244' --dataset CIFAR10 --regenerate_thre
-
+训练网络：
+```bash
+python train.py --model vit_b16_244 --dataset CIFAR10
 ```
+
+测试网络：
+```bash
+python test.py --model vit_b16_244 --dataset CIFAR10 --regenerate_thre
+```
+
+权重文件会自动保存到 `./weights/{dataset}/{model}/` 目录下。
+
 其它参数见代码

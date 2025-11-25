@@ -15,16 +15,17 @@ def get_arguments():
     
     # Models
     parser.add_argument('--model', default='Resnet34', type=str,
-                        choices=['SqueezeNet1_0', 'vit_b16_244', 'Resnet34'])
-    parser.add_argument('--weight_dir', default='weights\\CIFAR10\\Resnet34', type=str)
+                        choices=['SqueezeNet1_0', 'vit_b16_244', 'Resnet34', 
+                                 'InceptionV3', 'InceptionV4', 'InceptionResNetV2',
+                                 'DenseNet121', 'MobileNetV2'])
     
     # Datasets
     parser.add_argument('--dataset', default='CIFAR10', 
                         choices=['CIFAR10'])
     
     # Multi exits network parameters 
-    parser.add_argument('--acc_thre', default=0.7, type=float
-                        , help='The accuracy threshold when calculating the confidence threshold')
+    parser.add_argument('--acc_thre', default=0.7, type=float,
+                        help='The accuracy threshold when calculating the confidence threshold')
     parser.add_argument('--early_exit_filter', action='store_true')
     
     # Inference Parameters
@@ -92,6 +93,9 @@ def test(model, dataloader, threshold, device, enable_tqdm = False):
 if __name__ == '__main__':
     args = get_arguments()
     
+    # 自动拼接 weight_dir
+    weight_dir = f'./weights/{args.dataset}/{args.model}'
+    
     # Load model
     model, transform_train, transform_test = load_model(
         model_name = args.model,
@@ -99,13 +103,13 @@ if __name__ == '__main__':
     )
     
     # Load weight
-    exits_weight_path = os.path.join(args.weight_dir, 'best_exits.pth')
+    exits_weight_path = os.path.join(weight_dir, 'best_exits.pth')
     
     exits_weight = torch.load(exits_weight_path)
     model.exit_heads.load_state_dict(exits_weight)
     
     if not args.regenerate_thre:
-        threshold_path = os.path.join(args.weight_dir, 'threshold.jsonl')
+        threshold_path = os.path.join(weight_dir, 'threshold.jsonl')
         with open(threshold_path, 'r') as f:
             threshold = json.load(f)
         
