@@ -70,7 +70,6 @@ def test(model, dataloader, threshold, device, enable_tqdm = False):
                     exit_count[exit_id] += 1
                     if predicted == label:
                         correct_exits[exit_id] += 1
-                    break
         
         total += batch_size
         for exit_id, output in enumerate(outputs_exits):
@@ -158,5 +157,3 @@ if __name__ == '__main__':
     print(epoch_acc, early_exit_acc_total)
     print(early_exit_rate)
     print(early_exit_acc)
-    
-    
