@@ -71,7 +71,11 @@ def load_model(model_name, num_classes = 10, head_path = None):
         ])
         
     elif model_name == 'InceptionV3':
-        model = torchvision.models.inception_v3(pretrained=True, aux_logits=False)
+        # 兼容新版torchvision，使用 weights 并强制 aux_logits=True
+        from torchvision.models import Inception_V3_Weights
+        model = torchvision.models.inception_v3(weights=Inception_V3_Weights.DEFAULT, aux_logits=True)
+        # 如果不需要辅助分类头，可以直接丢弃
+        model.AuxLogits = None
         model = ME_InceptionV3(model, num_classes=num_classes)
         if head_path:
             model.exit_heads.load_state_dict(torch.load(head_path))
