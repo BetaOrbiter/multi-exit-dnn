@@ -21,7 +21,7 @@ def get_arguments():
     
     # Datasets
     parser.add_argument('--dataset', default='CIFAR10', 
-                        choices=['CIFAR10'])
+                        choices=['CIFAR10', 'CIFAR100'])
     
     # Multi exits network parameters 
     parser.add_argument('--acc_thre', default=0.7, type=float,
