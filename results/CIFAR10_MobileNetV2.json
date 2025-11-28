@@ -1,0 +1,123 @@
+{
+  "Layers": [
+    {
+      "Id": 0,
+      "IsExit": true,
+      "FloatPointOperation": 4.1266060793399815,
+      "ExternalOperation": 0.15455024138092996,
+      "TransferSizeBytes": 802816,
+      "TransferSizeKB": 784.0,
+      "transfer_data_size": 51380224,
+      "transfer_data_shape": [
+        64,
+        16,
+        112,
+        112
+      ],
+      "TransferShape": [
+        1,
+        16,
+        112,
+        112
+      ],
+      "DropoutRate": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "Id": 1,
+      "IsExit": true,
+      "FloatPointOperation": 10.37367133617401,
+      "ExternalOperation": 0.07699184061959385,
+      "TransferSizeBytes": 301056,
+      "TransferSizeKB": 294.0,
+      "transfer_data_size": 19267584,
+      "transfer_data_shape": [
+        64,
+        24,
+        56,
+        56
+      ],
+      "TransferShape": [
+        1,
+        24,
+        56,
+        56
+      ],
+      "DropoutRate": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "Id": 2,
+      "IsExit": true,
+      "FloatPointOperation": 5.223564793467524,
+      "ExternalOperation": 0.05926287965849042,
+      "TransferSizeBytes": 100352,
+      "TransferSizeKB": 98.0,
+      "transfer_data_size": 6422528,
+      "transfer_data_shape": [
+        64,
+        32,
+        28,
+        28
+      ],
+      "TransferShape": [
+        1,
+        32,
+        28,
+        28
+      ],
+      "DropoutRate": 0.0006,
+      "accuracy": 0.8333333333333334
+    },
+    {
+      "Id": 3,
+      "IsExit": true,
+      "FloatPointOperation": 6.455591686367992,
+      "ExternalOperation": 0.055903200283646586,
+      "TransferSizeBytes": 75264,
+      "TransferSizeKB": 73.5,
+      "transfer_data_size": 4816896,
+      "transfer_data_shape": [
+        64,
+        96,
+        14,
+        14
+      ],
+      "TransferShape": [
+        1,
+        96,
+        14,
+        14
+      ],
+      "DropoutRate": 0.1638,
+      "accuracy": 0.7094017094017094
+    },
+    {
+      "Id": 4,
+      "IsExit": false,
+      "FloatPointOperation": 3.0807369600236463,
+      "ExternalOperation": 0.10886351954191924,
+      "TransferSizeBytes": 250880,
+      "TransferSizeKB": 245.0,
+      "transfer_data_size": 16056320,
+      "transfer_data_shape": [
+        64,
+        1280,
+        7,
+        7
+      ],
+      "TransferShape": [
+        1,
+        1280,
+        7,
+        7
+      ],
+      "DropoutRate": 1.0,
+      "accuracy": 0.6666
+    }
+  ],
+  "Name": "MobileNetV2",
+  "BatchSize": 64,
+  "TotalRuntimeMs": 29.260170855373154,
+  "PerSampleMs": 0.45719016961520553
+}

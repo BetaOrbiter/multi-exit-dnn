@@ -6,7 +6,6 @@ import torch.nn.functional as F
 class ME_InceptionResNetV2(nn.Module):
     def __init__(self, inceptionresnet_model, num_classes=10):
         super(ME_InceptionResNetV2, self).__init__()
-        # 接受任意 backbone 实例（不再依赖具体类型注解）
         self.inception = inceptionresnet_model
 
         # 动态获取出口数和通道数
@@ -28,23 +27,32 @@ class ME_InceptionResNetV2(nn.Module):
         indices = []
         channels = []
         with torch.no_grad():
-            # 使用合理的输入尺寸（Inception 系列通常 299）
+            # InceptionResNetV2 需要 299x299 输入
             x = torch.zeros(1, 3, 299, 299)
-            # 尽量兼容不同实现，优先使用 features 属性
             features = getattr(self.inception, 'features', None)
             if features is None:
-                # 有些实现把块放在 module 列表中，尝试遍历命名模块
-                for idx, layer in enumerate(self.inception.children()):
+                # 回落到遍历子模块
+                layers = list(self.inception.children())
+                for idx, layer in enumerate(layers):
                     x = layer(x)
-                    if idx >= 2:  # 跳过前几个 stem 层
+                    # 跳过前2个 stem 层,从第3个开始作为出口
+                    if idx >= 2 and x.dim() == 4:  # 确保是4D tensor (B,C,H,W)
                         indices.append(idx)
                         channels.append(x.shape[1])
             else:
                 for idx, layer in enumerate(features):
                     x = layer(x)
-                    if idx >= 2:  # 跳过 stem
+                    # 跳过 stem,从实际 Inception 块开始
+                    if idx >= 2 and x.dim() == 4:
                         indices.append(idx)
                         channels.append(x.shape[1])
+        
+        # 限制出口数量(避免过多)
+        if len(indices) > 15:
+            # 每隔一个取一个出口
+            indices = indices[::2]
+            channels = channels[::2]
+        
         return indices, channels
 
     def forward_train(self, x):

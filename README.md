@@ -12,10 +12,10 @@
   * [ ] VGG-16
 * [ ] 数据集
   * [x] cifar-10
-  * [ ] cifar-100
-* [ ] 测试功能
-  * [ ] 每层和出口FLOPs统计
-  * [ ] 主干网络中间数据大小
+  * [x] cifar-100
+* [x] 测试功能
+  * [x] 运行时性能统计
+  * [x] 主干网络中间数据大小
   * [x] 各提前出口退出率
   * [x] 置信度阈值（要求正确率大于等于80%）
 
@@ -38,15 +38,16 @@ python train.py --model InceptionV3 --dataset CIFAR100
 python test.py --model vit_b16_244 --dataset CIFAR10 --regenerate_thre
 ```
 
-FLOPs和传输数据量统计：
-```python
-from src.models import load_model
-from src.utils import MultiExitFLOPsCalculator
+运行时性能统计：
+```bash
+# 使用默认参数
+python test.py --model Resnet34 --dataset CIFAR10
 
-model, _, _ = load_model('Resnet34', num_classes=10)
-calculator = MultiExitFLOPsCalculator(model, input_size=(1, 3, 224, 224))
-stats = calculator.calculate()
-calculator.print_stats(stats)
+# 自定义 profiling 参数
+python test.py --model vit_b16_244 --dataset CIFAR10 \
+    --batch_size 32 \
+    --profile_warmup 20 \
+    --profile_iterations 200
 ```
 
 权重文件会自动保存到 `./weights/{dataset}/{model}/` 目录下。

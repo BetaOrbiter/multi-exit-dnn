@@ -1,0 +1,192 @@
+{
+  "Layers": [
+    {
+      "Id": 0,
+      "IsExit": true,
+      "FloatPointOperation": 9.064691200256348,
+      "ExternalOperation": 0.3900134406983852,
+      "TransferSizeBytes": 1492992,
+      "TransferSizeKB": 1458.0,
+      "transfer_data_size": 95551488,
+      "transfer_data_shape": [
+        64,
+        128,
+        54,
+        54
+      ],
+      "TransferShape": [
+        1,
+        128,
+        54,
+        54
+      ],
+      "DropoutRate": 0.008,
+      "accuracy": 0.8625
+    },
+    {
+      "Id": 1,
+      "IsExit": true,
+      "FloatPointOperation": 2.3625219178199774,
+      "ExternalOperation": 0.39479679957032204,
+      "TransferSizeBytes": 1492992,
+      "TransferSizeKB": 1458.0,
+      "transfer_data_size": 95551488,
+      "transfer_data_shape": [
+        64,
+        128,
+        54,
+        54
+      ],
+      "TransferShape": [
+        1,
+        128,
+        54,
+        54
+      ],
+      "DropoutRate": 0.0124,
+      "accuracy": 0.7983870967741935
+    },
+    {
+      "Id": 2,
+      "IsExit": true,
+      "FloatPointOperation": 4.528641941547393,
+      "ExternalOperation": 0.6246062394976616,
+      "TransferSizeBytes": 2985984,
+      "TransferSizeKB": 2916.0,
+      "transfer_data_size": 191102976,
+      "transfer_data_shape": [
+        64,
+        256,
+        54,
+        54
+      ],
+      "TransferShape": [
+        1,
+        256,
+        54,
+        54
+      ],
+      "DropoutRate": 0.0932,
+      "accuracy": 0.8090128755364807
+    },
+    {
+      "Id": 3,
+      "IsExit": true,
+      "FloatPointOperation": 2.1366631969809546,
+      "ExternalOperation": 0.18904688015580176,
+      "TransferSizeBytes": 746496,
+      "TransferSizeKB": 729.0,
+      "transfer_data_size": 47775744,
+      "transfer_data_shape": [
+        64,
+        256,
+        27,
+        27
+      ],
+      "TransferShape": [
+        1,
+        256,
+        27,
+        27
+      ],
+      "DropoutRate": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "Id": 4,
+      "IsExit": true,
+      "FloatPointOperation": 2.0692603075504294,
+      "ExternalOperation": 0.2570064001530409,
+      "TransferSizeBytes": 1119744,
+      "TransferSizeKB": 1093.5,
+      "transfer_data_size": 71663616,
+      "transfer_data_shape": [
+        64,
+        384,
+        27,
+        27
+      ],
+      "TransferShape": [
+        1,
+        384,
+        27,
+        27
+      ],
+      "DropoutRate": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "Id": 5,
+      "IsExit": true,
+      "FloatPointOperation": 2.1302707195281982,
+      "ExternalOperation": 0.24615024134516716,
+      "TransferSizeBytes": 1119744,
+      "TransferSizeKB": 1093.5,
+      "transfer_data_size": 71663616,
+      "transfer_data_shape": [
+        64,
+        384,
+        27,
+        27
+      ],
+      "TransferShape": [
+        1,
+        384,
+        27,
+        27
+      ],
+      "DropoutRate": 0.0134,
+      "accuracy": 0.8283582089552238
+    },
+    {
+      "Id": 6,
+      "IsExit": true,
+      "FloatPointOperation": 2.733414553403854,
+      "ExternalOperation": 0.3120545607805252,
+      "TransferSizeBytes": 1492992,
+      "TransferSizeKB": 1458.0,
+      "transfer_data_size": 95551488,
+      "transfer_data_shape": [
+        64,
+        512,
+        27,
+        27
+      ],
+      "TransferShape": [
+        1,
+        512,
+        27,
+        27
+      ],
+      "DropoutRate": 0.2904,
+      "accuracy": 0.7885674931129476
+    },
+    {
+      "Id": 7,
+      "IsExit": false,
+      "FloatPointOperation": 1.1259998409450063,
+      "ExternalOperation": 0.10654511902481317,
+      "TransferSizeBytes": 346112,
+      "TransferSizeKB": 338.0,
+      "transfer_data_size": 22151168,
+      "transfer_data_shape": [
+        64,
+        512,
+        13,
+        13
+      ],
+      "TransferShape": [
+        1,
+        512,
+        13,
+        13
+      ],
+      "DropoutRate": 1.0,
+      "accuracy": 0.7206
+    }
+  ],
+  "Name": "SqueezeNet1_0",
+  "BatchSize": 64,
+  "TotalRuntimeMs": 26.15146367803216,
+  "PerSampleMs": 0.4086166199692525
+}
