@@ -26,7 +26,7 @@ def get_arguments():
     
     # Dataset
     parser.add_argument('--dataset', default='CIFAR10', type=str,
-                        choices=['CIFAR10', 'CIFAR100'])
+                        choices=['CIFAR10', 'CIFAR100', 'ImageNet100'])
     
     # Training parameters
     parser.add_argument('--batch_size', default=128, type=int)
