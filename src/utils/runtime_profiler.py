@@ -617,6 +617,7 @@ class MultiExitRuntimeProfiler:
         """Inception 系列性能分析 (InceptionV3/V4/ResNetV2)"""
         model = self.model
         exit_stats = []
+        cumulative_time = 0  # 保底初始化，避免未赋值
         
         # 预热
         x_warmup = torch.randn(*self.input_size).to(self.device)
@@ -757,40 +758,44 @@ class MultiExitRuntimeProfiler:
                     exit_idx += 1
         
         # InceptionResNetV2 (动态出口位置)
-        elif hasattr(model.inception, 'features') and hasattr(model, 'exit_indices'):
-            cumulative_time = 0
+        elif hasattr(model, 'exit_indices'):
+            # InceptionResNetV2：兼容 timm 可能没有 features 的情况
             x_current = x
             exit_idx = 0
-            
-            for idx, layer in enumerate(model.inception.features):
+            features = getattr(model.inception, 'features', None)
+
+            def iterate_layers():
+                if features is not None:
+                    for idx, layer in enumerate(features):
+                        yield idx, layer
+                else:
+                    for idx, layer in enumerate(model.inception.children()):
+                        yield idx, layer
+
+            for idx, layer in iterate_layers():
                 layer_times = []
-                
                 for _ in range(self.num_iterations):
                     x_temp = x_current.clone()
                     elapsed, x_out = self._measure_time(lambda: layer(x_temp))
                     layer_times.append(elapsed)
-                
                 layer_time_avg = np.mean(layer_times)
                 cumulative_time += layer_time_avg
-                
+
                 with torch.no_grad():
                     x_current = layer(x_current)
-                
-                # 使用模型的 exit_indices
+
                 if idx in model.exit_indices:
-                    # 测量出口头
                     exit_head_times = []
                     for _ in range(self.num_iterations):
                         x_temp = x_current.clone()
                         elapsed, _ = self._measure_time(lambda: model.exit_heads[exit_idx](x_temp))
                         exit_head_times.append(elapsed)
-                    
-                    # backbone_time 是从上一个出口到当前出口
+
                     if exit_idx > 0:
-                        backbone_time = cumulative_time - exit_stats[exit_idx-1].cumulative_time_ms
+                        backbone_time = cumulative_time - exit_stats[exit_idx - 1].cumulative_time_ms
                     else:
                         backbone_time = cumulative_time
-                    
+
                     exit_stats.append(ExitRuntimeStats(
                         exit_idx=exit_idx,
                         backbone_time_ms=backbone_time,
@@ -828,7 +833,10 @@ class MultiExitRuntimeProfiler:
         """自动检测模型类型并分析"""
         model_class = self.model.__class__.__name__
         
-        if 'Resnet' in model_class or 'ResNet' in model_class:
+        # 先匹配 Inception，避免 InceptionResNetV2 误匹配到 ResNet
+        if 'Inception' in model_class:
+            return self.profile_inception()
+        elif 'Resnet' in model_class or 'ResNet' in model_class:
             return self.profile_resnet()
         elif 'ViT' in model_class:
             return self.profile_vit()
@@ -838,8 +846,6 @@ class MultiExitRuntimeProfiler:
             return self.profile_mobilenet()
         elif 'DenseNet' in model_class:
             return self.profile_densenet()
-        elif 'Inception' in model_class:
-            return self.profile_inception()
         else:
             raise ValueError(f"Unsupported model type: {model_class}")
     

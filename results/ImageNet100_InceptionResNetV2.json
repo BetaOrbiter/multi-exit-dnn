@@ -1,0 +1,217 @@
+{
+  "Layers": [
+    {
+      "Id": 0,
+      "IsExit": true,
+      "FloatPointOperation": 15.26125677704811,
+      "ExternalOperation": 0.9340700787305832,
+      "TransferSizeBytes": 5531904,
+      "TransferSizeKB": 5402.25,
+      "TransferShape": [
+        1,
+        64,
+        147,
+        147
+      ],
+      "DropoutRate": 0.0018,
+      "accuracy": 0.7777777777777778
+    },
+    {
+      "Id": 1,
+      "IsExit": true,
+      "FloatPointOperation": 1.584423843026162,
+      "ExternalOperation": 0.2610396809130907,
+      "TransferSizeBytes": 1364224,
+      "TransferSizeKB": 1332.25,
+      "TransferShape": [
+        1,
+        64,
+        73,
+        73
+      ],
+      "DropoutRate": 0.0016,
+      "accuracy": 0.75
+    },
+    {
+      "Id": 2,
+      "IsExit": true,
+      "FloatPointOperation": 1.7465603232383735,
+      "ExternalOperation": 0.3147928011417389,
+      "TransferSizeBytes": 1705280,
+      "TransferSizeKB": 1665.31,
+      "TransferShape": [
+        1,
+        80,
+        73,
+        73
+      ],
+      "DropoutRate": 0.0024,
+      "accuracy": 0.75
+    },
+    {
+      "Id": 3,
+      "IsExit": true,
+      "FloatPointOperation": 8.761607341766357,
+      "ExternalOperation": 0.6634523206949234,
+      "TransferSizeBytes": 3871488,
+      "TransferSizeKB": 3780.75,
+      "TransferShape": [
+        1,
+        192,
+        71,
+        71
+      ],
+      "DropoutRate": 0.003,
+      "accuracy": 0.6
+    },
+    {
+      "Id": 4,
+      "IsExit": true,
+      "FloatPointOperation": 1.1155785578489308,
+      "ExternalOperation": 0.20967391975224017,
+      "TransferSizeBytes": 940800,
+      "TransferSizeKB": 918.75,
+      "TransferShape": [
+        1,
+        192,
+        35,
+        35
+      ],
+      "DropoutRate": 0.005,
+      "accuracy": 0.6
+    },
+    {
+      "Id": 5,
+      "IsExit": true,
+      "FloatPointOperation": 6.554336957931522,
+      "ExternalOperation": 0.29883391872048376,
+      "TransferSizeBytes": 1568000,
+      "TransferSizeKB": 1531.25,
+      "TransferShape": [
+        1,
+        320,
+        35,
+        35
+      ],
+      "DropoutRate": 0.002,
+      "accuracy": 0.8
+    },
+    {
+      "Id": 6,
+      "IsExit": true,
+      "FloatPointOperation": 57.63338207244874,
+      "ExternalOperation": 0.30430191844701765,
+      "TransferSizeBytes": 1568000,
+      "TransferSizeKB": 1531.25,
+      "TransferShape": [
+        1,
+        320,
+        35,
+        35
+      ],
+      "DropoutRate": 0.0002,
+      "accuracy": 1.0
+    },
+    {
+      "Id": 7,
+      "IsExit": true,
+      "FloatPointOperation": 13.10798033237458,
+      "ExternalOperation": 0.25751072049140933,
+      "TransferSizeBytes": 1257728,
+      "TransferSizeKB": 1228.25,
+      "TransferShape": [
+        1,
+        1088,
+        17,
+        17
+      ],
+      "DropoutRate": 0.0034,
+      "accuracy": 0.8235294117647058
+    },
+    {
+      "Id": 8,
+      "IsExit": true,
+      "FloatPointOperation": 128.65224472045898,
+      "ExternalOperation": 0.2503681595623493,
+      "TransferSizeBytes": 1257728,
+      "TransferSizeKB": 1228.25,
+      "TransferShape": [
+        1,
+        1088,
+        17,
+        17
+      ],
+      "DropoutRate": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "Id": 9,
+      "IsExit": true,
+      "FloatPointOperation": 8.042359035015096,
+      "ExternalOperation": 0.1410835200920701,
+      "TransferSizeBytes": 532480,
+      "TransferSizeKB": 520.0,
+      "TransferShape": [
+        1,
+        2080,
+        8,
+        8
+      ],
+      "DropoutRate": 1.0,
+      "accuracy": 0.7364
+    },
+    {
+      "Id": 10,
+      "IsExit": true,
+      "FloatPointOperation": 18.084402475357052,
+      "ExternalOperation": 0.14634320009499788,
+      "TransferSizeBytes": 532480,
+      "TransferSizeKB": 520.0,
+      "TransferShape": [
+        1,
+        2080,
+        8,
+        8
+      ],
+      "DropoutRate": 1.0,
+      "accuracy": 0.8374
+    },
+    {
+      "Id": 11,
+      "IsExit": true,
+      "FloatPointOperation": 1.8514563226700034,
+      "ExternalOperation": 0.1435006397217512,
+      "TransferSizeBytes": 532480,
+      "TransferSizeKB": 520.0,
+      "TransferShape": [
+        1,
+        2080,
+        8,
+        8
+      ],
+      "DropoutRate": 1.0,
+      "accuracy": 0.8474
+    },
+    {
+      "Id": 12,
+      "IsExit": false,
+      "FloatPointOperation": 1.8747185611724717,
+      "ExternalOperation": 0.11983200013637543,
+      "TransferSizeBytes": 393216,
+      "TransferSizeKB": 384.0,
+      "TransferShape": [
+        1,
+        1536,
+        8,
+        8
+      ],
+      "DropoutRate": 1.0,
+      "accuracy": 0.8488
+    }
+  ],
+  "Name": "InceptionResNetV2",
+  "DataSet": "ImageNet100",
+  "BatchSize": 64,
+  "TotalRuntimeMs": 264.4284884394484,
+  "PerSampleMs": 4.1316951318663815
+}

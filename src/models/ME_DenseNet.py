@@ -25,6 +25,7 @@ class ME_DenseNet(nn.Module):
             exit_head = nn.Sequential(
                 nn.AdaptiveAvgPool2d(1),
                 nn.Flatten(),
+                nn.Dropout(0.2),
                 nn.Linear(channels, num_classes)
             )
             self.exit_heads.append(exit_head)

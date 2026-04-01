@@ -231,15 +231,27 @@ class MultiExitTransferCalculator:
             else:
                 exit_positions = []
             
-            for idx, layer in enumerate(model.inception.features):
-                x = layer(x)
-                if idx in exit_positions:
-                    stats.append(ExitTransferStats(
-                        exit_idx=exit_idx,
-                        transfer_data_size=self._get_data_size_bytes(x),
-                        transfer_data_shape=tuple(x.shape)
-                    ))
-                    exit_idx += 1
+            features = getattr(model.inception, 'features', None)
+            if features is not None:
+                for idx, layer in enumerate(features):
+                    x = layer(x)
+                    if idx in exit_positions:
+                        stats.append(ExitTransferStats(
+                            exit_idx=exit_idx,
+                            transfer_data_size=self._get_data_size_bytes(x),
+                            transfer_data_shape=tuple(x.shape)
+                        ))
+                        exit_idx += 1
+            else:
+                for idx, layer in enumerate(model.inception.children()):
+                    x = layer(x)
+                    if idx in exit_positions:
+                        stats.append(ExitTransferStats(
+                            exit_idx=exit_idx,
+                            transfer_data_size=self._get_data_size_bytes(x),
+                            transfer_data_shape=tuple(x.shape)
+                        ))
+                        exit_idx += 1
         
         return stats
     
@@ -247,7 +259,12 @@ class MultiExitTransferCalculator:
         """自动检测模型类型并计算"""
         model_class = self.model.__class__.__name__
         
-        if 'Resnet' in model_class or 'ResNet' in model_class:
+        # 优先匹配 Inception，避免 InceptionResNetV2 误匹配到 ResNet
+        if 'InceptionV3' in model_class:
+            return self.calculate_inception_v3()
+        elif 'Inception' in model_class:
+            return self.calculate_inception_generic()
+        elif 'Resnet' in model_class or 'ResNet' in model_class:
             return self.calculate_resnet()
         elif 'ViT' in model_class:
             return self.calculate_vit()
@@ -257,10 +274,6 @@ class MultiExitTransferCalculator:
             return self.calculate_mobilenet()
         elif 'DenseNet' in model_class:
             return self.calculate_densenet()
-        elif 'InceptionV3' in model_class:
-            return self.calculate_inception_v3()
-        elif 'Inception' in model_class:
-            return self.calculate_inception_generic()
         else:
             raise ValueError(f"Unsupported model type: {model_class}")
     

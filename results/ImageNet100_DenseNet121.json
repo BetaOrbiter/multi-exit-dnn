@@ -1,0 +1,121 @@
+{
+  "Layers": [
+    {
+      "Id": 0,
+      "IsExit": true,
+      "FloatPointOperation": 36.76603027433157,
+      "ExternalOperation": 0.10293712120503187,
+      "TransferSizeBytes": 401408,
+      "TransferSizeKB": 392.0,
+      "TransferShape": [
+        1,
+        128,
+        28,
+        28
+      ],
+      "DropoutRate": 0.0056,
+      "accuracy": 0.6428571428571429
+    },
+    {
+      "Id": 1,
+      "IsExit": true,
+      "FloatPointOperation": 21.420507516860965,
+      "ExternalOperation": 0.3115559995174408,
+      "TransferSizeBytes": 1605632,
+      "TransferSizeKB": 1568.0,
+      "TransferShape": [
+        1,
+        512,
+        28,
+        28
+      ],
+      "DropoutRate": 0.0848,
+      "accuracy": 0.6132075471698113
+    },
+    {
+      "Id": 2,
+      "IsExit": true,
+      "FloatPointOperation": 2.1339543914794916,
+      "ExternalOperation": 0.10573072018101812,
+      "TransferSizeBytes": 200704,
+      "TransferSizeKB": 196.0,
+      "TransferShape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "DropoutRate": 0.2466,
+      "accuracy": 0.6098945660989457
+    },
+    {
+      "Id": 3,
+      "IsExit": true,
+      "FloatPointOperation": 19.664952821731575,
+      "ExternalOperation": 0.18414800085127353,
+      "TransferSizeBytes": 802816,
+      "TransferSizeKB": 784.0,
+      "TransferShape": [
+        1,
+        1024,
+        14,
+        14
+      ],
+      "DropoutRate": 0.6106,
+      "accuracy": 0.6986570586308549
+    },
+    {
+      "Id": 4,
+      "IsExit": true,
+      "FloatPointOperation": 1.5364176064729662,
+      "ExternalOperation": 0.09454079994931817,
+      "TransferSizeBytes": 100352,
+      "TransferSizeKB": 98.0,
+      "TransferShape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "DropoutRate": 0.8226,
+      "accuracy": 0.7476294675419402
+    },
+    {
+      "Id": 5,
+      "IsExit": true,
+      "FloatPointOperation": 4.474751689434058,
+      "ExternalOperation": 0.10260799925774336,
+      "TransferSizeBytes": 200704,
+      "TransferSizeKB": 196.0,
+      "TransferShape": [
+        1,
+        1024,
+        7,
+        7
+      ],
+      "DropoutRate": 0.9478,
+      "accuracy": 0.7651403249630724
+    },
+    {
+      "Id": 6,
+      "IsExit": false,
+      "FloatPointOperation": 0.1763563196361133,
+      "ExternalOperation": 0.1100371190533042,
+      "TransferSizeBytes": 200704,
+      "TransferSizeKB": 196.0,
+      "TransferShape": [
+        1,
+        1024,
+        7,
+        7
+      ],
+      "DropoutRate": 1.0,
+      "accuracy": 0.836
+    }
+  ],
+  "Name": "DenseNet121",
+  "DataSet": "ImageNet100",
+  "BatchSize": 64,
+  "TotalRuntimeMs": 86.17297061994674,
+  "PerSampleMs": 1.3464526659366678
+}

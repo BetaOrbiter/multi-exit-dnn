@@ -5,6 +5,7 @@ from tqdm import tqdm
 
 import torch
 import torch.nn.functional as F
+from collections import OrderedDict
 
 from src.datasets import load_train_valid_set, load_test_set, get_classnum
 from src.utils.get_conf_threshold import get_conf_threshold
@@ -23,7 +24,7 @@ def get_arguments():
     
     # Datasets
     parser.add_argument('--dataset', default='CIFAR10', 
-                        choices=['CIFAR10', 'CIFAR100'])
+                        choices=['CIFAR10', 'CIFAR100', 'ImageNet100'])
     
     # Multi exits network parameters 
     parser.add_argument('--acc_thre', default=0.7, type=float,
@@ -105,12 +106,21 @@ def test(model, dataloader, threshold, device, enable_tqdm = False):
 
 def calculate_runtime_for_model(model, model_name, dataset_name, args):
     """计算模型的运行时性能"""
-    # 根据数据集确定输入尺寸
+    # 根据模型和数据集确定输入尺寸
     if 'Inception' in model_name:
+        # Inception 系列必须使用 299x299
         input_size = (args.batch_size, 3, 299, 299)
-    elif dataset_name in ['CIFAR10', 'CIFAR100']:
+    elif 'vit' in model_name.lower() or 'ViT' in model_name:
+        # ViT 必须使用 224x224
         input_size = (args.batch_size, 3, 224, 224)
+    elif dataset_name in ['CIFAR10', 'CIFAR100']:
+        # CIFAR 数据集使用 32x32 (仅适用于支持小尺寸的模型)
+        input_size = (args.batch_size, 3, 32, 32)
+    elif dataset_name == 'ImageNet100':
+        # ImageNet100 使用 224x224
+        input_size = (args.batch_size, 3, 224, 224) 
     else:
+        # 其他情况默认 224x224
         input_size = (args.batch_size, 3, 224, 224)
     
     profiler = MultiExitRuntimeProfiler(
@@ -124,14 +134,20 @@ def calculate_runtime_for_model(model, model_name, dataset_name, args):
     return stats
 
 
-def calculate_transfer_for_model(model, model_name, dataset_name):
+def calculate_transfer_for_model(model, model_name, dataset_name, args):
     """计算模型的数据传输量"""
-    # 根据数据集确定输入尺寸
+    # 根据模型和数据集确定输入尺寸
     if 'Inception' in model_name:
-        input_size = (1, 3, 299, 299)  # 单样本用于计算传输量
-    elif dataset_name in ['CIFAR10', 'CIFAR100']:
+        # Inception 系列必须使用 299x299
+        input_size = (1, 3, 299, 299)
+    elif 'vit' in model_name.lower() or 'ViT' in model_name:
+        # ViT 必须使用 224x224
         input_size = (1, 3, 224, 224)
+    elif dataset_name in ['CIFAR10', 'CIFAR100']:
+        # CIFAR 数据集使用 32x32 (仅适用于支持小尺寸的模型)
+        input_size = (1, 3, 32, 32)
     else:
+        # 其他情况默认 224x224
         input_size = (1, 3, 224, 224)
     
     calculator = MultiExitTransferCalculator(model, input_size=input_size)
@@ -139,7 +155,7 @@ def calculate_transfer_for_model(model, model_name, dataset_name):
     return transfer_stats
 
 
-def format_output_json(model_name, runtime_stats, transfer_stats, epoch_acc, early_exit_rate, early_exit_acc):
+def format_output_json(model_name,dataset_name, runtime_stats, transfer_stats, epoch_acc, early_exit_rate, early_exit_acc):
     """
     格式化输出为指定的 JSON 格式
     
@@ -183,6 +199,7 @@ def format_output_json(model_name, runtime_stats, transfer_stats, epoch_acc, ear
     output = {
         "Layers": layers,
         "Name": model_name,
+        "DataSet" : dataset_name,
         "BatchSize": runtime_stats.batch_size,
         "TotalRuntimeMs": runtime_stats.total_time_ms,
         "PerSampleMs": runtime_stats.total_time_ms / runtime_stats.batch_size
@@ -214,6 +231,22 @@ if __name__ == '__main__':
     # Load weight
     exits_weight_path = os.path.join(weight_dir, 'best_exits.pth')
     exits_weight = torch.load(exits_weight_path)
+
+    # 兼容不同版本保存的 DenseNet 等 exit_heads 结构（线性层索引差异）
+    # 如果权重使用索引 2 存放 Linear（无 Dropout），而模型结构是索引 3（带 Dropout），则重映射到 3
+    if isinstance(exits_weight, dict):
+        needs_remap = any(k.split('.')[:2][1] == '2' and k.split('.')[-1] in ('weight', 'bias') for k in exits_weight.keys())
+        if needs_remap:
+            remapped = OrderedDict()
+            for k, v in exits_weight.items():
+                parts = k.split('.')
+                if len(parts) >= 3 and parts[1] == '2' and parts[-1] in ('weight', 'bias'):
+                    parts[1] = '3'
+                    new_k = '.'.join(parts)
+                    remapped[new_k] = v
+                else:
+                    remapped[k] = v
+            exits_weight = remapped
     model.exit_heads.load_state_dict(exits_weight)
     
     with open(os.path.join(weight_dir, 'threshold.jsonl'), 'r') as f:
@@ -261,7 +294,7 @@ if __name__ == '__main__':
     
     # Calculate Transfer Data Size
     print("\nCalculating data transfer size...")
-    transfer_stats = calculate_transfer_for_model(model, args.model, args.dataset)
+    transfer_stats = calculate_transfer_for_model(model, args.model, args.dataset, args)
     
     # 打印运行时统计
     profiler = MultiExitRuntimeProfiler(model, device=args.device)
@@ -281,6 +314,7 @@ if __name__ == '__main__':
     # Format output
     output_data = format_output_json(
         model_name=args.model,
+        dataset_name=args.dataset,
         runtime_stats=runtime_stats,
         transfer_stats=transfer_stats,
         epoch_acc=epoch_acc,

@@ -1,0 +1,89 @@
+{
+  "Layers": [
+    {
+      "Id": 0,
+      "IsExit": true,
+      "FloatPointOperation": 4.257836797237396,
+      "ExternalOperation": 0.17415663965046405,
+      "TransferSizeBytes": 802816,
+      "TransferSizeKB": 784.0,
+      "TransferShape": [
+        1,
+        16,
+        112,
+        112
+      ],
+      "DropoutRate": 0.0062,
+      "accuracy": 0.5483870967741935
+    },
+    {
+      "Id": 1,
+      "IsExit": true,
+      "FloatPointOperation": 10.80226301908493,
+      "ExternalOperation": 0.10151567991822957,
+      "TransferSizeBytes": 301056,
+      "TransferSizeKB": 294.0,
+      "TransferShape": [
+        1,
+        24,
+        56,
+        56
+      ],
+      "DropoutRate": 0.0078,
+      "accuracy": 0.6410256410256411
+    },
+    {
+      "Id": 2,
+      "IsExit": true,
+      "FloatPointOperation": 5.414307848215106,
+      "ExternalOperation": 0.09182111977599561,
+      "TransferSizeBytes": 100352,
+      "TransferSizeKB": 98.0,
+      "TransferShape": [
+        1,
+        32,
+        28,
+        28
+      ],
+      "DropoutRate": 0.0126,
+      "accuracy": 0.5555555555555556
+    },
+    {
+      "Id": 3,
+      "IsExit": true,
+      "FloatPointOperation": 6.683133451938627,
+      "ExternalOperation": 0.08019423998892307,
+      "TransferSizeBytes": 75264,
+      "TransferSizeKB": 73.5,
+      "TransferShape": [
+        1,
+        96,
+        14,
+        14
+      ],
+      "DropoutRate": 0.298,
+      "accuracy": 0.5550335570469799
+    },
+    {
+      "Id": 4,
+      "IsExit": false,
+      "FloatPointOperation": 3.196362082213163,
+      "ExternalOperation": 0.10081551942974329,
+      "TransferSizeBytes": 250880,
+      "TransferSizeKB": 245.0,
+      "TransferShape": [
+        1,
+        1280,
+        7,
+        7
+      ],
+      "DropoutRate": 1.0,
+      "accuracy": 0.8308
+    }
+  ],
+  "Name": "MobileNetV2",
+  "DataSet": "ImageNet100",
+  "BatchSize": 64,
+  "TotalRuntimeMs": 30.35390319868922,
+  "PerSampleMs": 0.47427973747951907
+}
